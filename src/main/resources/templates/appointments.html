@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Appointments</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Doctor Appointments 🩺</h1>
+        <p>Manage and keep track of your doctor appointments.</p>
+    </section>
+
+    <section class="form-container">
+
+        <h2>Add New Appointment</h2>
+
+        <form th:action="@{/appointments}"
+              th:object="${appointment}"
+              method="post">
+
+            <label>Doctor Name</label>
+            <input type="text"
+                   th:field="*{doctorName}"
+                   placeholder="Enter doctor's name"
+                   required>
+
+            <label>Clinic / Hospital</label>
+            <input type="text"
+                   th:field="*{clinic}"
+                   placeholder="Enter clinic or hospital name"
+                   required>
+
+            <label>Appointment Date</label>
+            <input type="date"
+                   th:field="*{appointmentDate}"
+                   required>
+
+            <label>Appointment Time</label>
+            <input type="time"
+                   th:field="*{appointmentTime}"
+                   required>
+
+            <label>Notes</label>
+            <textarea th:field="*{notes}"
+                      placeholder="Enter additional details"
+                      rows="4"></textarea>
+
+            <button type="submit" class="btn">
+                Save Appointment
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="medicine-section">
+
+        <h2>Saved Appointments</h2>
+
+        <div th:if="${#lists.isEmpty(appointments)}"
+             class="empty-message">
+            <p>No appointments have been added yet.</p>
+        </div>
+
+        <div class="medicine-grid">
+
+            <div class="medicine-card"
+                 th:each="appointment : ${appointments}">
+
+                <h3 th:text="${appointment.doctorName}">
+                    Doctor Name
+                </h3>
+
+                <p>
+                    <strong>Clinic:</strong>
+                    <span th:text="${appointment.clinic}"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span th:text="${#temporals.format(appointment.appointmentDate, 'dd MMM yyyy')}"></span>
+                </p>
+
+                <p>
+                    <strong>Time:</strong>
+                    <span th:text="${appointment.appointmentTime}"></span>
+                </p>
+
+                <p>
+                    <strong>Notes:</strong>
+                    <span th:text="${appointment.notes}"></span>
+                </p>
+
+                <form th:action="@{/appointments/delete/{id}(id=${appointment.id})}"
+                      method="post">
+
+                    <button type="submit" class="delete-btn">
+                        Delete Appointment
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/}" class="btn">Back to Dashboard</a>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

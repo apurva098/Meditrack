@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Edit Medicine</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="form-container">
+
+        <h1>Edit Medicine ✏️</h1>
+        <p>Update your medicine information.</p>
+
+        <form th:action="@{/edit/{id}(id=${medicine.id})}"
+              th:object="${medicine}"
+              method="post">
+
+            <label>Medicine Name</label>
+            <input type="text"
+                   th:field="*{name}"
+                   required>
+
+            <label>Dosage</label>
+            <input type="text"
+                   th:field="*{dosage}"
+                   required>
+
+            <label>Start Date</label>
+            <input type="date"
+                   th:field="*{startDate}"
+                   required>
+
+            <label>End Date</label>
+            <input type="date"
+                   th:field="*{endDate}"
+                   required>
+
+            <label>Reminder Time</label>
+            <input type="time"
+                   th:field="*{reminderTime}"
+                   required>
+
+            <label>Available Stock Quantity</label>
+            <input type="number"
+                   th:field="*{stockQuantity}"
+                   min="0"
+                   required>
+
+            <label>Low Stock Alert Threshold</label>
+            <input type="number"
+                   th:field="*{lowStockThreshold}"
+                   min="0"
+                   required>
+
+            <button type="submit" class="btn">
+                Update Medicine
+            </button>
+
+            <a th:href="@{/}" class="btn cancel-btn">
+                Cancel
+            </a>
+
+        </form>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

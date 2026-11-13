@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Daily Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Daily Medicine Tracker 💊</h1>
+        <h2 th:text="${medicine.name}">Medicine Name</h2>
+
+        <p>
+            <strong>Dosage:</strong>
+            <span th:text="${medicine.dosage}"></span>
+        </p>
+
+        <p>
+            <strong>Reminder Time:</strong>
+            <span th:text="${medicine.reminderTime}"></span>
+        </p>
+
+        <p>
+            <strong>Course Period:</strong>
+            <span th:text="${medicine.startDate}"></span>
+            to
+            <span th:text="${medicine.endDate}"></span>
+        </p>
+    </section>
+
+    <section class="stats-container">
+
+        <div class="stat-card">
+            <h3>Days Taken</h3>
+            <p th:text="${takenCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Days</h3>
+            <p th:text="${totalCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Progress</h3>
+            <p th:text="${progressPercent + '%'}">0%</p>
+        </div>
+
+    </section>
+
+    <section class="medicine-section">
+
+        <h2>Daily Tracking History</h2>
+
+        <div class="table-container">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="intake : ${intakes}">
+
+                        <td th:text="${#temporals.format(intake.intakeDate, 'dd MMM yyyy')}">
+                            Date
+                        </td>
+
+                        <td>
+                            <span th:if="${intake.taken}"
+                                  class="status taken">
+                                Taken
+                            </span>
+
+                            <span th:unless="${intake.taken}"
+                                  class="status pending">
+                                Pending
+                            </span>
+                        </td>
+
+                        <td>
+
+                            <form th:if="${!intake.taken}"
+                                  th:action="@{/intake/taken/{id}(id=${intake.id})}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="medicineId"
+                                       th:value="${medicine.id}">
+
+                                <button type="submit" class="btn">
+                                    Mark as Taken
+                                </button>
+
+                            </form>
+
+                            <span th:if="${intake.taken}">
+                                Completed ✓
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(intakes)}">
+                        <td colspan="3">
+                            No tracking records available.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+        </div>
+
+    </section>
+
+    <a th:href="@{/}" class="btn">Back to Dashboard</a>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

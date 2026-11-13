@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Welcome to MediTrack! 🌿</h1>
+        <p>Your personal medicine and health record manager.</p>
+        <a th:href="@{/add}" class="btn">+ Add New Medicine</a>
+    </section>
+
+    <h2>Dashboard Overview</h2>
+
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <h3>Total Medicines</h3>
+            <p th:text="${totalMedicines}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Taken</h3>
+            <p th:text="${takenMedicines}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p th:text="${pendingMedicines}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Low Stock</h3>
+            <p th:text="${lowStockCount}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Upcoming Appointments</h3>
+            <p th:text="${upcomingAppointments}">0</p>
+        </div>
+
+    </div>
+
+    <section class="medicine-section">
+
+        <div class="section-heading">
+            <h2>My Medicines 💊</h2>
+        </div>
+
+        <form th:action="@{/}" method="get" class="search-form">
+            <input type="text"
+                   name="q"
+                   placeholder="Search medicine by name..."
+                   th:value="${searchQuery}">
+
+            <button type="submit" class="btn">Search</button>
+            <a th:href="@{/}" class="btn">Clear</a>
+        </form>
+
+        <div th:if="${#lists.isEmpty(medicines)}" class="empty-message">
+            <h3>No medicines found.</h3>
+            <p>Add a medicine to start tracking your schedule.</p>
+            <a th:href="@{/add}" class="btn">Add Medicine</a>
+        </div>
+
+        <div class="medicine-grid">
+
+            <div class="medicine-card" th:each="medicine : ${medicines}">
+
+                <h3 th:text="${medicine.name}">Medicine Name</h3>
+
+                <p>
+                    <strong>Dosage:</strong>
+                    <span th:text="${medicine.dosage}"></span>
+                </p>
+
+                <p>
+                    <strong>Reminder Time:</strong>
+                    <span th:text="${medicine.reminderTime}"></span>
+                </p>
+
+                <p>
+                    <strong>Start Date:</strong>
+                    <span th:text="${medicine.startDate}"></span>
+                </p>
+
+                <p>
+                    <strong>End Date:</strong>
+                    <span th:text="${medicine.endDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Stock:</strong>
+                    <span th:text="${medicine.stockQuantity}"></span>
+                    units
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+
+                    <span th:if="${medicine.taken}" class="status taken">
+                        Taken
+                    </span>
+
+                    <span th:unless="${medicine.taken}" class="status pending">
+                        Pending
+                    </span>
+                </p>
+
+                <div th:if="${medicine.stockQuantity <= medicine.lowStockThreshold}"
+                     class="notification-item">
+                    Low stock alert!
+                </div>
+
+                <hr>
+
+                <h4>Update Medicine Stock</h4>
+
+                <form th:action="@{/stock/{id}(id=${medicine.id})}"
+                      method="post">
+
+                    <input type="number"
+                           name="stockQuantity"
+                           min="0"
+                           th:value="${medicine.stockQuantity}"
+                           required>
+
+                    <button type="submit" class="btn">
+                        Update Stock
+                    </button>
+                </form>
+
+                <div class="card-actions">
+
+                    <a th:href="@{/tracker/{id}(id=${medicine.id})}"
+                       class="btn">
+                        Daily Tracker
+                    </a>
+
+                    <a th:href="@{/edit/{id}(id=${medicine.id})}"
+                       class="btn">
+                        Edit
+                    </a>
+
+                    <form th:action="@{/delete/{id}(id=${medicine.id})}"
+                          method="post"
+                          onsubmit="return confirm('Are you sure you want to delete this medicine?');">
+
+                        <button type="submit" class="btn delete-btn">
+                            Delete
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

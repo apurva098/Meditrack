@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Notifications</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Notification Centre 🔔</h1>
+        <p>Stay informed about your medicines and appointments.</p>
+    </section>
+
+    <section class="medicine-section">
+
+        <h2>Your Notifications</h2>
+
+        <div th:if="${#lists.isEmpty(alerts)}"
+             class="empty-message">
+
+            <h3>You're all caught up! 🌿</h3>
+            <p>There are no new notifications at the moment.</p>
+
+        </div>
+
+        <div class="alert-list">
+
+            <div class="alert-card"
+                 th:each="alert : ${alerts}">
+
+                <span class="alert-icon">🔔</span>
+
+                <p th:text="${alert}">
+                    Notification message
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/}" class="btn">Back to Dashboard</a>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Medicine History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Medicine History 📋</h1>
+        <p>View all your saved medicines and their tracking records.</p>
+    </section>
+
+    <section class="medicine-section">
+
+        <div th:if="${#lists.isEmpty(medicines)}" class="empty-message">
+            <h3>No medicine history available.</h3>
+            <p>Add a medicine to begin maintaining your records.</p>
+            <a th:href="@{/add}" class="btn">Add Medicine</a>
+        </div>
+
+        <div class="medicine-grid">
+
+            <div class="medicine-card"
+                 th:each="medicine : ${medicines}">
+
+                <h3 th:text="${medicine.name}">Medicine Name</h3>
+
+                <p>
+                    <strong>Dosage:</strong>
+                    <span th:text="${medicine.dosage}"></span>
+                </p>
+
+                <p>
+                    <strong>Start Date:</strong>
+                    <span th:text="${medicine.startDate}"></span>
+                </p>
+
+                <p>
+                    <strong>End Date:</strong>
+                    <span th:text="${medicine.endDate}"></span>
+                </p>
+
+                <p>
+                    <strong>Reminder:</strong>
+                    <span th:text="${medicine.reminderTime}"></span>
+                </p>
+
+                <p>
+                    <strong>Stock:</strong>
+                    <span th:text="${medicine.stockQuantity}"></span>
+                    units
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+
+                    <span th:if="${medicine.taken}"
+                          class="status taken">
+                        Taken
+                    </span>
+
+                    <span th:unless="${medicine.taken}"
+                          class="status pending">
+                        Pending
+                    </span>
+                </p>
+
+                <a th:href="@{/tracker/{id}(id=${medicine.id})}"
+                   class="btn">
+                    View Daily History
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/}" class="btn">Back to Dashboard</a>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Medical Records</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">MediTrack 🌿</div>
+
+    <div class="nav-links">
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add}">Add Medicine</a>
+        <a th:href="@{/history}">History</a>
+        <a th:href="@{/appointments}">Appointments</a>
+        <a th:href="@{/records}">Medical Records</a>
+        <a th:href="@{/notifications}">Notifications</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <section class="welcome-section">
+        <h1>Medical Records 📁</h1>
+        <p>Keep your medical information and notes organised in one place.</p>
+    </section>
+
+    <section class="form-container">
+
+        <h2>Add Medical Record</h2>
+
+        <form th:action="@{/records}"
+              th:object="${record}"
+              method="post">
+
+            <label>Record Title</label>
+            <input type="text"
+                   th:field="*{title}"
+                   placeholder="Enter record title"
+                   required>
+
+            <label>Record Type</label>
+            <select th:field="*{recordType}" required>
+                <option value="">Select record type</option>
+                <option value="Blood Test">Blood Test</option>
+                <option value="Prescription">Prescription</option>
+                <option value="Medical Report">Medical Report</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Record Date</label>
+            <input type="date"
+                   th:field="*{recordDate}"
+                   required>
+
+            <label>Notes</label>
+            <textarea th:field="*{notes}"
+                      placeholder="Enter medical record details"
+                      rows="5"></textarea>
+
+            <button type="submit" class="btn">
+                Save Record
+            </button>
+
+        </form>
+
+    </section>
+
+    <section class="medicine-section">
+
+        <h2>Saved Medical Records</h2>
+
+        <div th:if="${#lists.isEmpty(records)}"
+             class="empty-message">
+            <p>No medical records have been added yet.</p>
+        </div>
+
+        <div class="medicine-grid">
+
+            <div class="medicine-card"
+                 th:each="record : ${records}">
+
+                <h3 th:text="${record.title}">
+                    Record Title
+                </h3>
+
+                <p>
+                    <strong>Type:</strong>
+                    <span th:text="${record.recordType}"></span>
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    <span th:text="${#temporals.format(record.recordDate, 'dd MMM yyyy')}"></span>
+                </p>
+
+                <p>
+                    <strong>Notes:</strong>
+                    <span th:text="${record.notes}"></span>
+                </p>
+
+                <form th:action="@{/records/delete/{id}(id=${record.id})}"
+                      method="post">
+
+                    <button type="submit" class="delete-btn">
+                        Delete Record
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <a th:href="@{/}" class="btn">Back to Dashboard</a>
+
+</div>
+
+<footer>
+    <p>© 2026 MediTrack | Your Health, Your Responsibility 🌿</p>
+</footer>
+
+</body>
+</html>
